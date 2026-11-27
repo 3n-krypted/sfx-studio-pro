@@ -334,7 +334,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <h1>Every sound effect, <em>on the cue.</em></h1>
         <p class="lede">SFX Studio Pro turns a cue sheet into a finished sound-effects pass. Import your timestamps, link a sound to each cue, preview everything against the video, then export clean WAV files for the edit.</p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="#download">Download for Windows</a>
+          <a class="btn btn-primary" id="dl-hero" href="#download">Download for Windows</a>
           <a class="btn btn-ghost" href="#features">See the features</a>
         </div>
         <p class="byline">Designed and built by <a href="#about">Marky de Guzman</a></p>
@@ -576,11 +576,18 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 <script>
 (function () {
   // Download links: set these to real URLs when the files are hosted.
-  var LINKS = { windows: "", android: "" };
+  var LINKS = {
+    windows: "https://github.com/3n-krypted/sfx-studio-pro/releases/download/v1.0.0/SFX-Studio-Pro-Setup-1.0.0.exe",
+    android: ""
+  };
   var win = document.getElementById("dl-win"), apk = document.getElementById("dl-apk"), note = document.getElementById("dl-note");
-  if (LINKS.windows) { win.href = LINKS.windows; win.target = "_blank"; win.rel = "noopener"; }
+  var heroDl = document.getElementById("dl-hero");
+  if (LINKS.windows) {
+    [win, heroDl].forEach(function (a) { a.href = LINKS.windows; a.rel = "noopener"; });
+    note.textContent = "The installer isn't code-signed yet. If Windows SmartScreen shows a warning, click More info, then Run anyway.";
+  }
   if (LINKS.android) { apk.href = LINKS.android; apk.target = "_blank"; apk.rel = "noopener"; apk.textContent = "Download"; }
-  if (LINKS.windows || LINKS.android) note.hidden = true;
+  else { apk.href = "mailto:dmarky.professional@gmail.com?subject=SFX%20Studio%20Pro%20APK"; }
 
   // Feature tabs
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));

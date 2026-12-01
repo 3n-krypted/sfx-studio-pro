@@ -301,6 +301,51 @@ footer { padding-block: 56px 48px; margin-top: 88px; border-top: 1px solid var(-
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; color: var(--muted); font-size: 14px; }
 .changelog { display: grid; gap: 4px; }
 .changelog b { color: var(--fg); font-weight: 600; }
+
+/* Live Interactive Demo */
+.demo-bar {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  padding: 10px 14px; border: 1px solid var(--line); border-bottom: 0;
+  border-radius: var(--radius) var(--radius) 0 0; background: var(--panel);
+}
+.demo-seg { display: inline-flex; gap: 3px; padding: 3px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); }
+.demo-seg button {
+  border: 0; background: transparent; color: var(--muted); padding: 6px 12px; border-radius: 7px;
+  font: 600 13px var(--font-body); cursor: pointer;
+}
+.demo-seg button[aria-pressed="true"] { background: var(--panel-2); color: var(--fg); box-shadow: inset 0 0 0 1px var(--line); }
+.demo-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.demo-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 8px;
+  border: 1px solid var(--line); background: var(--panel-2); color: var(--fg); text-decoration: none;
+  font: 600 13px var(--font-body); cursor: pointer; transition: border-color .15s ease, background .15s ease;
+}
+.demo-chip:hover { border-color: var(--accent); }
+.demo-chip-primary { background: var(--accent); border-color: transparent; color: #fff; }
+.demo-chip-primary:hover { background: #7b6dff; border-color: transparent; }
+.demo-shell {
+  margin: 0 auto; width: 100%; border: 1px solid var(--line); border-radius: 0 0 var(--radius) var(--radius);
+  overflow: hidden; background: #09090c; box-shadow: 0 36px 110px -40px rgba(108, 92, 255, 0.32);
+  transition: max-width .3s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.demo-shell.is-tablet { max-width: 820px; border-radius: var(--radius); }
+.demo-shell iframe { display: block; width: 100%; height: 720px; border: 0; background: #09090c; }
+@media (max-width: 760px) { .demo-shell iframe { height: 640px; } }
+.demo-exit { display: none; }
+#live-demo.is-fullscreen {
+  position: fixed; inset: 0; z-index: 100; padding: 14px 16px 16px; background: var(--bg);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+#live-demo.is-fullscreen .wrap {
+  max-width: 100%; width: 100%; height: 100%; padding: 0; display: flex; flex-direction: column;
+}
+#live-demo.is-fullscreen .sec-head { display: none; }
+#live-demo.is-fullscreen .demo-bar { flex: none; }
+#live-demo.is-fullscreen .demo-shell { flex: 1 1 auto; min-height: 0; max-width: 100%; display: flex; }
+#live-demo.is-fullscreen .demo-shell.is-tablet { max-width: 820px; }
+#live-demo.is-fullscreen .demo-shell iframe { height: 100%; flex: 1 1 auto; }
+#live-demo.is-fullscreen .demo-exit { display: inline-flex; }
+#live-demo.is-fullscreen #sfx-fs-btn { display: none; }
 </style>
 
 </head>
@@ -312,6 +357,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       SFX Studio Pro
     </a>
     <nav class="nav-links" aria-label="Sections">
+      <a href="#live-demo">Live Demo</a>
       <a href="#workflow">Workflow</a>
       <a href="#features">Features</a>
       <a href="#themes">Themes</a>
@@ -334,8 +380,8 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
         <h1>Every sound effect, <em>on the cue.</em></h1>
         <p class="lede">SFX Studio Pro turns a cue sheet into a finished sound-effects pass. Import your timestamps, link a sound to each cue, preview everything against the video, then export clean WAV files for the edit.</p>
         <div class="hero-cta">
-          <a class="btn btn-primary" id="dl-hero" href="#download">Download for Windows</a>
-          <a class="btn btn-ghost" href="#features">See the features</a>
+          <a class="btn btn-primary" href="#live-demo" id="try-live-hero">Try Live Demo</a>
+          <a class="btn btn-ghost" id="dl-hero" href="#download">Download for Windows</a>
         </div>
         <p class="byline">Designed and built by <a href="#about">Marky de Guzman</a></p>
       </div>
@@ -364,6 +410,37 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
       </div>
     </div>
   </div>
+
+  <section id="live-demo">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="tc">00:00.8 — Live Demo</span>
+        <h2>Try SFX Studio Pro right here.</h2>
+        <p>This is the actual React + Web Audio app running directly in your browser. Click <b>Load Sample Project</b> to load the built-in 16-second teaser with 18 cues and real sound effects, then press Space.</p>
+      </div>
+      <div class="demo-bar" aria-label="Live Demo Controls">
+        <div class="demo-seg" role="group" aria-label="Viewport Mode">
+          <button type="button" id="sfx-mode-desktop" aria-pressed="true">Desktop</button>
+          <button type="button" id="sfx-mode-tablet" aria-pressed="false">Tablet</button>
+        </div>
+        <div class="demo-actions">
+          <button type="button" class="demo-chip demo-chip-primary" id="sfx-load-sample">Load Sample Project</button>
+          <button type="button" class="demo-chip" id="sfx-fs-btn">Fullscreen ⤢</button>
+          <button type="button" class="demo-chip demo-chip-primary demo-exit" id="sfx-exit-fs">✕ Exit Fullscreen</button>
+          <a class="demo-chip" href="demo/index.html" target="_blank" rel="noopener">Open Tab ↗</a>
+        </div>
+      </div>
+      <div class="demo-shell" id="sfx-demo-shell">
+        <iframe
+          id="live-demo-frame"
+          src="demo/index.html"
+          title="SFX Studio Pro Live Interactive Demo"
+          loading="lazy"
+          allow="microphone; autoplay; clipboard-write"
+        ></iframe>
+      </div>
+    </div>
+  </section>
 
   <section id="workflow">
     <div class="wrap">
@@ -525,7 +602,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
             <span>Mobile Developer</span>
           </div>
           <p>I design as much as I code. For two years I have been building interfaces that look right and feel right, down to the last pixel and the last millisecond. I'm a perfectionist about the details people notice and the ones they only feel. I use AI tools to move faster, and I review and refine every result myself.</p>
-          <p>SFX Studio Pro is what happens when I care about a problem: I designed it, built it, tested it with real projects and shipped it to Windows and Android.</p>
+          <p>SFX Studio Pro is what happens when I care about a problem: I designed it, built it, tested it with real projects and shipped it to Windows and Android. Also see my cross-platform real-estate sales app, <a href="https://3n-krypted.github.io/Quantify/" target="_blank" rel="noopener" style="color:var(--linked);text-underline-offset:3px">Quantify</a>.</p>
           <ul class="built">
             <li>Designed the interface, three themes and every interaction</li>
             <li>Built the app in React, TypeScript and Tailwind CSS</li>
@@ -639,6 +716,59 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
     sbtn.setAttribute("aria-pressed", on ? "true" : "false");
     slabel.textContent = on ? "Sound on" : "Turn sound on";
     swave.setAttribute("opacity", on ? "1" : ".35");
+  });
+
+  // Live interactive demo controls (Desktop / Tablet, Load Sample Project, Fullscreen + Esc)
+  var demoSec = document.getElementById("live-demo");
+  var demoShell = document.getElementById("sfx-demo-shell");
+  var demoIframe = document.getElementById("live-demo-frame");
+  var btnDesk = document.getElementById("sfx-mode-desktop");
+  var btnTab = document.getElementById("sfx-mode-tablet");
+  var btnSample = document.getElementById("sfx-load-sample");
+  var btnFs = document.getElementById("sfx-fs-btn");
+  var btnExitFs = document.getElementById("sfx-exit-fs");
+  var tryHero = document.getElementById("try-live-hero");
+
+  function muteHeroVideo() {
+    if (video && !video.muted) {
+      video.muted = true;
+      if (sbtn) sbtn.setAttribute("aria-pressed", "false");
+      if (slabel) slabel.textContent = "Turn sound on";
+      if (swave) swave.setAttribute("opacity", ".35");
+    }
+  }
+  if (tryHero) tryHero.addEventListener("click", muteHeroVideo);
+
+  function setSfxMode(isTablet) {
+    demoShell.classList.toggle("is-tablet", isTablet);
+    btnDesk.setAttribute("aria-pressed", isTablet ? "false" : "true");
+    btnTab.setAttribute("aria-pressed", isTablet ? "true" : "false");
+  }
+  btnDesk.addEventListener("click", function () { setSfxMode(false); });
+  btnTab.addEventListener("click", function () { setSfxMode(true); });
+
+  btnSample.addEventListener("click", function () {
+    muteHeroVideo();
+    try {
+      if (demoIframe && demoIframe.contentWindow) {
+        demoIframe.contentWindow.postMessage({ type: "sfx-demo-load-sample" }, "*");
+      }
+    } catch (e) {}
+  });
+
+  function exitSfxFs() {
+    if (!demoSec.classList.contains("is-fullscreen")) return;
+    demoSec.classList.remove("is-fullscreen");
+    document.body.style.overflow = "";
+  }
+  btnFs.addEventListener("click", function () {
+    muteHeroVideo();
+    demoSec.classList.add("is-fullscreen");
+    document.body.style.overflow = "hidden";
+  });
+  btnExitFs.addEventListener("click", exitSfxFs);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") exitSfxFs();
   });
 
   // Cue strip: the 18 real cues of the demo project; the playhead follows the video while it plays the timeline

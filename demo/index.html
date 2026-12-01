@@ -15,6 +15,25 @@
         width: 0 !important;
         height: 0 !important;
       }
+      /* Keep live demo library cards clean without the "Just Imported" glow border/ring */
+      [class*="ring-indigo-500/30"] {
+        border-width: 1px !important;
+        border-color: #27272a !important;
+        box-shadow: none !important;
+        --tw-ring-shadow: 0 0 #0000 !important;
+      }
+      [class*="ring-blue-400/25"] {
+        border-width: 1px !important;
+        border-color: #e2e8f0 !important;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05) !important;
+        --tw-ring-shadow: 0 0 #0000 !important;
+      }
+      [class*="ring-cyan-400/30"] {
+        border-width: 1px !important;
+        border-color: rgba(255, 255, 255, 0.12) !important;
+        box-shadow: none !important;
+        --tw-ring-shadow: 0 0 #0000 !important;
+      }
       .demo-back-pill {
         position: fixed;
         bottom: 16px;
